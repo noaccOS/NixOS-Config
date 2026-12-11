@@ -1,6 +1,6 @@
 --- a/src/edit_mode/helix/mod.rs
 +++ b/src/edit_mode/helix/mod.rs
-@@ -348,11 +348,11 @@
+@@ -383,11 +383,11 @@
          Pending::Replace => exec(count, Verb::OnSelection(Op::Replace(ch)), None),
          Pending::Goto => {
              let target = match ch {
@@ -15,7 +15,7 @@
                  _ => return Outcome::Reject,
              };
              exec(count, Verb::CollapsingMotion(target), None)
-@@ -388,11 +388,11 @@
+@@ -475,11 +475,11 @@
                  direction: Direction::Backward,
                  stop: FindStop::On,
              }),
@@ -29,19 +29,13 @@
                  direction: Direction::Backward,
                  stop: FindStop::Before,
              }),
-@@ -435,7 +435,7 @@
+@@ -523,10 +523,10 @@
                  Verb::SelectingMotion(word(WordKind::LongWord, WordEdge::End, Direction::Forward)),
                  None,
              ),
--            'l' => exec(
-+            's' => exec(
-                 count,
-                 Verb::CollapsingMotion(MotionTarget::Grapheme(Direction::Forward)),
-                 None,
-@@ -445,8 +445,8 @@
-                 Verb::CollapsingMotion(MotionTarget::Grapheme(Direction::Backward)),
-                 None,
-             ),
+-            'l' => exec(count, Verb::GraphemeOrMenu(Direction::Forward), None),
++            's' => exec(count, Verb::GraphemeOrMenu(Direction::Forward), None),
+             'h' => exec(count, Verb::GraphemeOrMenu(Direction::Backward), None),
 -            'j' => exec(count, Verb::LineOrHistory(Direction::Forward), None),
 -            'k' => exec(count, Verb::LineOrHistory(Direction::Backward), None),
 +            't' => exec(count, Verb::LineOrHistory(Direction::Forward), None),
@@ -49,7 +43,7 @@
              'x' => exec(count, Verb::SelectLine, None),
              '%' => exec(count, Verb::SelectAll, None),
              '~' => exec(count, Verb::OnSelection(Op::Switchcase), None),
-@@ -498,12 +498,12 @@
+@@ -578,12 +578,12 @@
              ),
              'u' => exec(count, Verb::Undo, None),
              'U' => exec(count, Verb::Redo, None),
