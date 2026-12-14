@@ -15,7 +15,7 @@ let
     optionalString
     ;
 
-  inherit (lib.hm.nushell) mkNushellInline;
+  inherit (lib.hm.nushell) mkNushellInline toNushell;
 
   # reedline hard-codes the helix keys with no matching table entry: `g` targets, `t`/`T` till
   # and any key following a count never reach the keybindings, so those are patched instead
@@ -98,6 +98,25 @@ let
       edit = "SwapCursorAndAnchor";
     })
   ];
+
+  completionMenu = {
+    name = "completion_menu";
+    only_buffer_difference = false;
+    # this whole config is needed just to change the marker here. why is this not a record?
+    marker = "";
+    type = {
+      layout = "columnar";
+      columns = 4;
+      col_width = 20;
+      col_padding = 2;
+      tab_traversal = "horizontal";
+    };
+    style = {
+      text = "green";
+      selected_text = "green_reverse";
+      description_text = "yellow";
+    };
+  };
 in
 {
   options.homeModules.programs.shells.nu = {
@@ -109,7 +128,8 @@ in
       package = nushell-package;
       loadSessionVariables = true;
       settings = {
-        inherit keybindings;
+        # 0.117 assignments replace the defaults, so prepend them here; config.nu repeats this, keep only one approach
+        keybindings = mkNushellInline "(config default).keybindings ++ ${toNushell { } keybindings}";
         edit_mode = "helix";
         buffer_editor = mkNushellInline "$env.VISUAL | split row ' '";
         show_banner = false;
@@ -122,26 +142,7 @@ in
           helix_select = "underscore";
         };
         use_kitty_protocol = true;
-        menus = [
-          {
-            name = "completion_menu";
-            only_buffer_difference = false;
-            # this whole config is needed just to change the marker here. why is this not a record?
-            marker = "";
-            type = {
-              layout = "columnar";
-              columns = 4;
-              col_width = 20;
-              col_padding = 2;
-              tab_traversal = "horizontal";
-            };
-            style = {
-              text = "green";
-              selected_text = "green_reverse";
-              description_text = "yellow";
-            };
-          }
-        ];
+        menus = mkNushellInline "(config default).menus ++ [${toNushell { } completionMenu}]";
       };
       configFile.source = ./config.nu;
       extraConfig = mkMerge [
