@@ -19,8 +19,13 @@ let
     types
     ;
 
-  kodi = cfg.package.withPackages (p: [
-    (p.callPackage inputs.playbackspeed-defaults.kodiAddons.default { })
+  kodi = cfg.package.withPackages (pkgs: [
+    (pkgs.callPackage inputs.playbackspeed-defaults.kodiAddons.default { })
+    pkgs.kodiPackages.inputstream-adaptive
+    pkgs.kodiPackages.jellyfin
+    pkgs.kodiPackages.sendtokodi
+    pkgs.kodiPackages.sponsorblock
+    pkgs.kodiPackages.youtube
   ]);
   kodi-bin = getExe kodi;
 
