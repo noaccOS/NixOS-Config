@@ -19,6 +19,7 @@ name:
   system ? "x86_64-linux",
   user ? "noaccos",
   wan ? "${name}.local",
+  ip ? "",
   monitors ? { },
   overlays ? [ ],
   localModules ? [ ],
@@ -39,7 +40,7 @@ nixosSystem rec {
       {
         config._module.args = {
           pkgsSmall = import nixpkgs-small (config.nixpkgs.config // { inherit system; });
-          inherit user;
+          inherit user ip;
           currentSystemName = name;
           currentDomainName = wan;
           currentSystem = system;

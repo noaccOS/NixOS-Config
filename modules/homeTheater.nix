@@ -4,6 +4,7 @@
   lib,
   pkgs,
   user,
+  ip,
   ...
 }:
 let
@@ -14,9 +15,7 @@ let
     escapeShellArg
     getExe
     getExe'
-    mapAttrs'
     mapAttrsToList
-    nameValuePair
     pipe
     ;
 
@@ -79,7 +78,10 @@ in
         ];
         subpaths = {
           "localhost".extraConfig = subpathsConfig;
-          ${currentDomainName}.extraConfig = subpathsConfig;
+          ${currentDomainName} = {
+            extraConfig = subpathsConfig;
+            serverAliases = [ ip ];
+          };
         };
       in
       subpaths // subdomains;
@@ -111,7 +113,7 @@ in
         flood.enable = true;
         extraSettings = {
           # caddy forwards the original Host header
-          rpc-host-whitelist = "localhost,${currentDomainName}";
+          rpc-host-whitelist = "localhost,${currentDomainName},${ip}";
           sequential_download = true;
         };
       };
