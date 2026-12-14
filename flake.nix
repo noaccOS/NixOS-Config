@@ -152,6 +152,16 @@
 
         hitagi = makeSystem "hitagi" {
           system = "aarch64-linux";
+          ip = "192.168.1.2";
+          monitors = {
+            "HDMI-A-1" = {
+              mode = {
+                x = 1920;
+                y = 1080;
+                hz = 60;
+              };
+            };
+          };
           extraModules = [
             nixos-hardware.nixosModules.rock-5b
           ];
